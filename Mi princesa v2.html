@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para mi amor 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: pink;
+    }
+    .mensaje {
+      position: absolute;
+      top: 20%;
+      width: 100%;
+      text-align: center;
+      font-size: 3em;
+      color: white;
+      text-shadow: 2px 2px 5px red;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      z-index: 10;
+    }
+    .boton {
+      position: absolute;
+      top: 60%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: red;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.5em;
+      border-radius: 15px;
+      cursor: pointer;
+      box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    }
+    .corazon {
+      position: absolute;
+      color: red;
+      font-size: 24px;
+      animation: caer 5s linear infinite;
+    }
+    @keyframes caer {
+      0% { transform: translateY(-10vh); }
+      100% { transform: translateY(110vh); }
+    }
+  </style>
+</head>
+<body>
+  <div class="mensaje">💖 Para ti mi princesa hermosa, con todo mi corazón 💖</div>
+  
+  <!-- Botón para iniciar la música -->
+  <button class="boton" onclick="document.getElementById('musica').play(); this.style.display='none';">
+    💕 Tócame para escuchar 💕
+  </button>
+
+  <!-- Audio oculto -->
+  <audio id="musica" loop>
+    <source src="https://www.youtube.com/watch?v=bHDpmFSaeOM&list=RDbHDpmFSaeOM&start_radio=1" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const num = 50; // cantidad de corazones
+    for (let i = 0; i < num; i++) {
+      const corazon = document.createElement("div");
+      corazon.className = "corazon";
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.fontSize = (20 + Math.random() * 40) + "px";
+      corazon.style.animationDuration = (3 + Math.random() * 5) + "s";
+      corazon.style.animationDelay = (Math.random() * 5) + "s";
+      corazon.innerHTML = "❤️";
+      document.body.appendChild(corazon);
+    }
+  </script>
+</body>
+</html>
